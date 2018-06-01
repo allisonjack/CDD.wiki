@@ -35,19 +35,6 @@ To view output:
 
 * slicesdir/index.html
 
-### Concatenate .bvars files
-
-Inputs:
-
-* $LABEL (a label for your analysis; edit in bvars_concat_list.sh)
-* IDs_${LABEL}.txt (a list of the IDs you want to use in the analysis, ordered by group)
-* ${ID}-${ROI}_first.bvars
-
-Use `bvars_concat_list.sh` to concatenate the .bvars files for your participants (these contain the mode parameters and the model used for a particular structure).
-
-Main output:
-
-* ${ROI}_${LABEL}.bvars
 
 ### Create design files
 
@@ -74,6 +61,20 @@ Use this table in FSL's GLM setup tool to create design files for your analysis.
 Main outputs:
 
 * design_${LABEL}.mat, .grp, .con, & .fts
+
+### Concatenate .bvars files
+
+Inputs:
+
+* $LABEL (a label for your analysis; edit in bvars_concat_list.sh)
+* IDs_${LABEL}.txt (a list of the IDs you want to use in the analysis, ordered by group)
+* ${ID}-${ROI}_first.bvars
+
+Use `bvars_concat_list.sh` to concatenate the .bvars files for your participants (these contain the mode parameters and the model used for a particular structure).
+
+Main output:
+
+* ${ROI}_${LABEL}.bvars
 
 ### Run first_utils 
 
