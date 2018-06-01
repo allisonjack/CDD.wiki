@@ -71,12 +71,23 @@ Create a table correctly formatted for input into FSL using R:
 
 Use this table in FSL's GLM setup tool to create design files for your analysis.
 
+Main outputs:
+
+* design_${LABEL}.mat, .grp, .con, & .fts
+
 ### Run first_utils 
 
-Inputs
+Inputs:
 
 * design_${LABEL}.mat (Design matrix created using FSL's GLM setup tool)
-
+* ${ROI}_${LABEL}.bvars
 
 Run `first_utils.sh`
+
+Main outputs:
+
+* ${ROI}_${LABEL}_MNI.nii.gz
+* ${ROI}_${LABEL}_MNI_mask.nii.gz
+
+### Run randomise
 
