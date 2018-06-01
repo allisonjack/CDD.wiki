@@ -22,3 +22,5 @@ Create a single column text file with a list of IDs to concatenate. Then edit & 
 
 5. Run first_utils 
 
+Run first_utils.sh
+
