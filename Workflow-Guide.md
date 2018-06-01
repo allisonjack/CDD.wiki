@@ -1,6 +1,6 @@
-### Supratentorial subcortical segmentation and shape analysis with FIRST
+## Supratentorial subcortical segmentation and shape analysis with FIRST
 
-## Run FIRST
+### Run FIRST
 
     cat IDs.txt | while read ID || [ -n "$ID" ]; do
       run_first_all -i ${ID}_anat -o $ID -m auto -s L_Amyg,L_Caud,L_Hipp,L_Thal,R_Amyg,R_Caud,R_Hipp,R_Thal
@@ -15,7 +15,7 @@ Main outputs:
 * ${ID}_to_std_sub.nii.gz
 * ${ID}_all_fast_firstseg.nii
 
-2. Check native space segmentation
+### Check native space segmentation
 
 `first_roi_slicesdir *_anat.nii.gz *_all_fast_firstseg.nii.gz`
 
