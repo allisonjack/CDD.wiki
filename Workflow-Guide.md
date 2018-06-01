@@ -35,13 +35,15 @@ To view output:
 
 * slicesdir/index.html
 
-### Concatenate bvars files
+### Concatenate .bvars files
 
 Inputs:
 
-* 
+* $LABEL (a label for your analysis; edit in bvars_concat_list.sh)
+* IDs_${LABEL}.txt (a list of the IDs you want to use in the analysis, ordered by group)
+* ${ID}-${ROI}_first.bvars
 
-Create a single column text file with a list of IDs to concatenate. Then edit & run `bvars_concat_list.sh`
+Use `bvars_concat_list.sh` to concatenate the .bvars files for your participants (these contain the mode parameters and the model used for a particular structure).
 
 ### Run first_utils 
 
