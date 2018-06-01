@@ -2,19 +2,22 @@
 
 ### Segment subcortical structures
 
+Inputs: 
+* ${ID}_anat.nii.gz (non-skull-stripped T1-weighted anatomicals)
+* IDs.txt (Text file listing IDs to run, one per line)
+
+Make sure to have all T1-weighted images you intend to run in the same directory, then run:
+
     cat IDs.txt | while read ID || [ -n "$ID" ]; do
       run_first_all -i ${ID}_anat -o $ID -s L_Amyg,L_Caud,L_Hipp,R_Amyg,R_Caud,R_Hipp
       run_first_all -i ${ID}_anat -o $ID -s L_Thal,R_Thal
     done   
 
-Inputs: 
-* T1-weighted anatomicals (not skull-stripped).
-* Text file listing IDs to run (one per line).
-
 Main outputs:
 * ${ID}-${ROI}_first.bvars
 * ${ID}_to_std_sub.nii.gz
-* ${ID}_all_fast_firstseg.nii
+* ${ID}_all_fast_firstseg.nii.gz (for non-thalamic)
+* ${ID}_all_none_firstseg.nii.gz (for thalamic)
 
 ### Check segmentation
 
