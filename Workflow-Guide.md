@@ -45,7 +45,16 @@ Inputs:
 
 Use `bvars_concat_list.sh` to concatenate the .bvars files for your participants (these contain the mode parameters and the model used for a particular structure).
 
+Main output:
+
+* ${ROI}_${LABEL}.bvars
+
 ### Run first_utils 
+
+Inputs
+
+* design_${LABEL}.mat (Design matrix created using FSL's GLM setup tool)
+
 
 Use FSL's GLM setup tool to create your design.mat file. Run `first_utils.sh`
 
