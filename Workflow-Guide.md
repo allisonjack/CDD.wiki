@@ -2,11 +2,20 @@
 
 1. run_first_all
 
+Inputs: 
+* T1-weighted anatomicals (not skull-stripped).
+* Text file listing IDs to run (one per line).
+
 `cat IDs.txt | while read ID [ -n "$ID" ]; do run_first_all -i ${ID}_anat -o $ID; done`
 
     cat IDs.txt | while read ID [ -n "$ID" ]; do
       run_first_all -i ${ID}_anat -o $ID -s L_Amyg,L_Caud,L_Hipp,L_Thal,R_Amyg,R_Caud,R_Hipp,R_Thal
     done
+
+Main outputs:
+* ${ID}-${ROI}_first.bvars
+* ${ID}_to_std_sub.nii.gz
+* ${ID}_all_fast_firstseg.nii
 
 2. Check native space segmentation
 
@@ -22,5 +31,5 @@ Create a single column text file with a list of IDs to concatenate. Then edit & 
 
 5. Run first_utils 
 
-Run first_utils.sh
+Use FSL's GLM setup tool to create your design.mat file. Run `first_utils.sh`
 
