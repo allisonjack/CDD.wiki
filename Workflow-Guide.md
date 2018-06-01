@@ -16,4 +16,8 @@
 
 slicesdir -p ${FSLDIR}/data/standard/MNI152_T1_1mm.nii.gz *_to_std_sub.nii.gz
 
-4. Run first_utils.sh (via Pipeline with 
+4. Concatenate bvars files
+
+
+
+5. Run first_utils 
