@@ -38,7 +38,7 @@ To view output:
 
 ### Create design files
 
-Create a table correctly formatted for input into FSL using R: 
+Create a table correctly formatted for input into FSL using R, e.g.: 
 
     library(tidyverse)
 
@@ -56,18 +56,23 @@ Create a table correctly formatted for input into FSL using R:
       select(ID, CDD, ASDR, ASDcon, TDcon, scan.type, age.ctr, IQ.ctr) %>%
       write_csv("design_your_label.csv")
 
+    df.ms %>%
+      select(ID) %>%
+      write_tsv("IDs_your_label.txt", col_names = FALSE)
+
 Use this table in FSL's GLM setup tool to create design files for your analysis.
 
 Main outputs:
 
 * design_${LABEL}.mat, .grp, .con, & .fts
+* IDs_${LABEL}.txt
 
 ### Concatenate .bvars files
 
 Inputs:
 
 * $LABEL (a label for your analysis; edit in bvars_concat_list.sh)
-* IDs_${LABEL}.txt (a list of the IDs you want to use in the analysis, ordered by group)
+* IDs_${LABEL}.txt (a list of the IDs you want to use in the analysis, in same order as design matrix)
 * ${ID}-${ROI}_first.bvars
 
 Use `bvars_concat_list.sh` to concatenate the .bvars files for your participants (these contain the mode parameters and the model used for a particular structure).
