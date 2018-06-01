@@ -1,6 +1,5 @@
 ### Supratentorial subcortical segmentation and shape analysis with FIRST
 
-1. run_first_all
 
     cat IDs.txt | while read ID || [ -n "$ID" ]; do
 
