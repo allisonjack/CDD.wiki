@@ -8,5 +8,12 @@
       run_first_all -i ${ID}_anat -o $ID -s L_Amyg,L_Caud,L_Hipp,L_Thal,R_Amyg,R_Caud,R_Hipp,R_Thal
     done
 
-2. 
+2. Check native space segmentation
 
+`first_roi_slicesdir *_anat.nii.gz *_all_fast_firstseg.nii.gz`
+
+3. Check MNI registration
+
+slicesdir -p ${FSLDIR}/data/standard/MNI152_T1_1mm.nii.gz *_to_std_sub.nii.gz
+
+4. Run first_utils.sh (via Pipeline with 
