@@ -49,6 +49,28 @@ Main output:
 
 * ${ROI}_${LABEL}.bvars
 
+### Create design files
+
+Create a table correctly formatted for input into FSL using R: 
+
+    library(tidyverse)
+
+    df <- read_csv("your_data.csv")
+
+    df.ms <- df %>%
+      mutate(mprage     = ifelse(scan == "mprage", 1,0),
+        scan.type  = scale(mprage, center = TRUE, scale = FALSE),
+        CDD        = ifelse(regress.grp == "CDD", 1, 0),
+        ASDR       = ifelse(regress.grp == "ASDR", 1, 0),
+        ASDcon     = ifelse(regress.grp == "ASDcon" | regress.grp == "LFASD", 1, 0),
+        TDcon      = ifelse(regress.grp == "TDcon", 1, 0),
+        age.ctr    = scale(scan.age.mos, center = TRUE, scale = FALSE),
+        IQ.ctr     = scale(DAS.GCA.SS, center = TRUE, scale = FALSE)) %>%
+      select(ID, CDD, ASDR, ASDcon, TDcon, scan.type, age.ctr, IQ.ctr) %>%
+      write_csv("design_your_label.csv")
+
+Use this table in FSL's GLM setup tool to create design files for your analysis.
+
 ### Run first_utils 
 
 Inputs
@@ -56,5 +78,5 @@ Inputs
 * design_${LABEL}.mat (Design matrix created using FSL's GLM setup tool)
 
 
-Use FSL's GLM setup tool to create your design.mat file. Run `first_utils.sh`
+Run `first_utils.sh`
 
