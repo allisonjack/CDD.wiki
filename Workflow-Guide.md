@@ -15,19 +15,21 @@ Main outputs:
 * ${ID}_to_std_sub.nii.gz
 * ${ID}_all_fast_firstseg.nii
 
-### Check native space segmentation
+### Check segmentation
+
+In native space:
 
 `first_roi_slicesdir *_anat.nii.gz *_all_fast_firstseg.nii.gz`
 
-3. Check MNI registration
+Registration to MNI: 
 
 `slicesdir -p ${FSLDIR}/data/standard/MNI152_T1_1mm.nii.gz *_to_std_sub.nii.gz`
 
-4. Concatenate bvars files
+### Concatenate bvars files
 
 Create a single column text file with a list of IDs to concatenate. Then edit & run `bvars_concat_list.sh`
 
-5. Run first_utils 
+### Run first_utils 
 
 Use FSL's GLM setup tool to create your design.mat file. Run `first_utils.sh`
 
