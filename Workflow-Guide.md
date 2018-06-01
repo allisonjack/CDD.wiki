@@ -14,10 +14,10 @@
 
 3. Check MNI registration
 
-slicesdir -p ${FSLDIR}/data/standard/MNI152_T1_1mm.nii.gz *_to_std_sub.nii.gz
+`slicesdir -p ${FSLDIR}/data/standard/MNI152_T1_1mm.nii.gz *_to_std_sub.nii.gz`
 
 4. Concatenate bvars files
 
-
+Create a single column text file with a list of IDs to concatenate. Then edit & run `bvars_concat_list.sh`
 
 5. Run first_utils 
