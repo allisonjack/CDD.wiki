@@ -25,11 +25,21 @@ In native space:
 
 `first_roi_slicesdir *_anat.nii.gz *_all_fast_firstseg.nii.gz`
 
+`first_roi_slicesdir *_anat.nii.gz *_all_none_firstseg.nii.gz`
+
 Registration to MNI: 
 
 `slicesdir -p ${FSLDIR}/data/standard/MNI152_T1_1mm.nii.gz *_to_std_sub.nii.gz`
 
+To view output:
+
+* slicesdir/index.html
+
 ### Concatenate bvars files
+
+Inputs:
+
+* 
 
 Create a single column text file with a list of IDs to concatenate. Then edit & run `bvars_concat_list.sh`
 
