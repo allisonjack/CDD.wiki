@@ -97,3 +97,7 @@ Main outputs:
 
 ### Run randomise
 
+Inputs on server:
+
+* first_randomise.sh
+* 
